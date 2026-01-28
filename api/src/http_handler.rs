@@ -58,6 +58,7 @@ pub fn extract_query_part(req: &Request, key: &str) -> Option<String> {
 }
 
 /// Parse HTTP request body.
+#[allow(clippy::result_large_err)]
 pub(crate) fn parse_body<'a, F: Deserialize<'a>>(b: &'a Body) -> std::result::Result<F, HttpError> {
     serde_json::from_slice::<F>(b.raw()).map_err(HttpError::ParseBody)
 }
@@ -107,6 +108,7 @@ pub trait EndpointHandler: Sync + Send {
     /// - send the request to subscriber
     /// - wait response from the subscriber
     /// - generate HTTP result
+    #[allow(clippy::result_large_err)]
     fn handle_request(
         &self,
         req: &Request,
@@ -165,6 +167,7 @@ lazy_static! {
     };
 }
 
+#[allow(clippy::result_large_err)]
 fn kick_api_server(
     to_api: &Sender<Option<ApiRequest>>,
     from_api: &Receiver<ApiResponse>,
