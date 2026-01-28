@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::io::{Error, ErrorKind, Result};
+use std::io::{Error, Result};
 use std::os::unix::io::AsRawFd;
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, Sender};
@@ -253,7 +253,7 @@ pub fn start_http_thread(
         if let ServerError::IOError(e) = e {
             e
         } else {
-            Error::new(ErrorKind::Other, format!("{:?}", e))
+            Error::other(format!("{:?}", e))
         }
     })?;
     poll.registry().register(
